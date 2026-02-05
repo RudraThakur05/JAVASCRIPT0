@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Simple TODO</title>
+</head>
+<body>
+  <h1>TODO</h1>
+  <input id="task" placeholder="New task" />
+  <button id="add">Add</button>
+  <ul id="list"></ul>
+
+  <script>
+    const input = document.getElementById('task');
+    const list = document.getElementById('list');
+    document.getElementById('add').addEventListener('click', () => {
+      const text = input.value.trim();
+      if (!text) return;
+      const li = document.createElement('li');
+      li.textContent = text;
+      list.appendChild(li);
+      input.value = '';
+    });
+  </script>
+</body>
+</html>
